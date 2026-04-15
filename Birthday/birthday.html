@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jui Birthday Experience</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-view="selection">
+  <div class="particle-field" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <main class="page-shell">
+    <section class="view selection-screen is-active" id="selection-screen" aria-labelledby="selection-title">
+      <div class="glass-shell selection-shell">
+        <p class="eyebrow">A Handmade Digital Keepsake</p>
+        <h1 id="selection-title">Choose how the birthday begins.</h1>
+        <p class="lead">
+          This is a custom little universe for kavy_007. You can open the softer note first, or jump directly into the birthday celebration and let the page unfold from there.
+        </p>
+
+                        <div class="choice-grid">
+          <button class="choice-card" type="button" data-target="note">
+            <span class="choice-icon" aria-hidden="true">♪</span>
+            <span class="choice-label">NOTE</span>
+            <span class="choice-copy">Step into the lyrical, sentimental route with animated flowers and a special letter.</span>
+          </button>
+
+          <button class="choice-card" type="button" data-target="birthday">
+            <span class="choice-icon" aria-hidden="true">✦</span>
+            <span class="choice-label">BIRTHDAY</span>
+            <span class="choice-copy">Open the celebration with the cake, the confetti shower, and the memory gallery.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view birthday-screen" id="birthday-screen" hidden aria-labelledby="birthday-title">
+      <audio id="birthday-audio" loop preload="auto">
+        <source src="./birthday audio/WhatsApp Audio 2026-04-12 at 2.07.10 AM.mp4" type="audio/mp4">
+      </audio>
+
+      <div class="screen-bar">
+        <button class="ghost-button" type="button" data-target="selection">Back</button>
+      </div>
+
+      <header class="glass-shell hero-shell">
+        <p class="eyebrow">Birthday Route</p>
+        <h2 id="birthday-title">HAPPY BIRTHDAY "Jui"!</h2>
+        <p class="lead">
+          A dark, dreamy celebration space with a glowing cake, floating sparks, and memory cards that can be opened like little windows into a softer world.
+        </p>
+
+        <button class="cake-button" id="cake-button" type="button" aria-describedby="cake-status">
+          <span class="cake-shadow"></span>
+          <span class="cake-plate"></span>
+          <span class="cake-layer cake-layer-bottom"></span>
+          <span class="cake-layer cake-layer-middle"></span>
+          <span class="cake-top"></span>
+          <span class="cake-drip"></span>
+          <span class="candle candle-left"><span class="flame"></span></span>
+          <span class="candle candle-center"><span class="flame"></span></span>
+          <span class="candle candle-right"><span class="flame"></span></span>
+        </button>
+
+        <p class="cake-status" id="cake-status">Tap the cake to blow out the candles and release confetti and flower petals.</p>
+
+        <a class="scroll-indicator" href="#memories-section">
+          <span>Scroll Down</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+      </header>
+
+      <section class="glass-shell memories-shell" id="memories-section" aria-labelledby="memories-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Memory Gallery</p>
+            <h3 id="memories-title">MEMORIES</h3>
+          </div>
+          <p class="section-copy">Upload up to six real photos and turn these memory cards into your own gallery without changing the layout.</p>
+        </div>
+
+        <div class="memory-tools" aria-labelledby="memory-upload-status">
+          <p class="section-copy memory-tools-copy" id="memory-upload-status">Choose six images at once, or update each memory card one by one.</p>
+          <div class="memory-tools-actions">
+            <button class="primary-button" id="memory-upload-trigger" type="button">Upload 6 Images</button>
+            <button class="ghost-button" id="clear-memories" type="button">Reset Gallery</button>
+            <input class="memory-upload-input" id="memory-upload" type="file" accept="image/*" multiple>
+            <input class="memory-upload-input" id="memory-upload-single" type="file" accept="image/*">
+          </div>
+        </div>
+
+        <div class="memory-grid" id="memory-grid"></div>
+      </section>
+    </section>
+    <section class="view note-screen" id="note-screen" hidden aria-labelledby="note-title">
+      <div class="screen-bar">
+        <button class="ghost-button" type="button" data-target="selection">Back</button>
+      </div>
+
+      <div class="note-layout">
+        <article class="glass-shell lyric-shell">
+          <div class="note-player">
+            <div class="lyric-video-frame">
+              <video id="note-video" class="lyric-video" autoplay loop muted playsinline preload="auto" aria-label="Looping note background video">
+                <source src="./video/note_bg_video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+
+              <div class="lyric-stage">
+                <div class="lyric-stage-copy" id="lyric-stage" aria-live="polite" aria-atomic="true"></div>
+              </div>
+            </div>
+
+            <div class="music-widget" id="music-widget">
+              <div class="player-meta">
+                <div>
+                  <p class="eyebrow">Now Playing</p>
+                  <h2 id="note-title">The Note Route</h2>
+                </div>
+                <p class="section-copy">
+                  Local audio, a looping background video, and lyrics that follow the playback timeline line by line.
+                </p>
+              </div>
+
+              <div class="music-bars" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div class="lyric-progress" aria-hidden="true">
+                <span id="lyric-progress-fill"></span>
+              </div>
+
+              <div class="lyric-track" id="lyric-track" aria-live="polite"></div>
+
+              <audio>
+                <source src="./background audio/note_audio.mp3" type="audio/mpeg">
+              </audio>
+            </div>
+          </div>
+        </article>
+
+        <aside class="glass-shell note-panel">
+          <div class="note-panel-copy">
+            <p class="eyebrow">Static Content</p>
+            <h3>Some songs stay with us longer than the moment itself.</h3>
+            <p class="section-copy">
+              This side stays still on purpose: a quiet companion panel for the note route while the left side handles the music, the video backdrop, and the moving lyrics.
+            </p>
+          </div>
+
+          <div class="note-detail-grid" aria-label="Song details">
+            <article class="note-detail-card">
+              <span class="note-detail-label">Audio File</span>
+              <strong>note_audio.mp3</strong>
+              <p>Played through the HTML audio element when the NOTE route opens.</p>
+            </article>
+
+            <article class="note-detail-card">
+              <span class="note-detail-label">Background Video</span>
+              <strong>note_bg_video.mp4</strong>
+              <p>Muted, looping, and stretched to cover the full player stage.</p>
+            </article>
+
+            <article class="note-detail-card">
+              <span class="note-detail-label">Lyrics</span>
+              <strong>8 timed lines</strong>
+              <p>Each line has its own timestamp so the current lyric can be highlighted precisely.</p>
+            </article>
+
+            <article class="note-detail-card">
+              <span class="note-detail-label">Playback Feel</span>
+              <strong>Smooth fade + scroll</strong>
+              <p>The center lyric fades between lines while the lyric list scrolls gently below.</p>
+            </article>
+          </div>
+
+          <div class="note-actions">
+            <div>
+              <p class="eyebrow">Special Letter</p>
+              <h3>There is one more thing waiting here.</h3>
+              <p class="section-copy">
+                Open the letter whenever you want the softer, more personal part of this route.
+              </p>
+            </div>
+            <button class="primary-button" id="open-letter" type="button">Open the Letter</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <aside class="overlay" id="memory-modal" hidden>
+    <div class="overlay-backdrop" data-close="memory-modal"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="memory-modal-title">
+      <button class="modal-close" type="button" data-close="memory-modal" aria-label="Close memory view">×</button>
+      <img id="memory-modal-image" src="" alt="">
+      <div class="modal-copy">
+        <h3 id="memory-modal-title"></h3>
+        <p id="memory-modal-note"></p>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="overlay letter-overlay" id="letter-modal" hidden>
+    <div class="overlay-backdrop" data-close="letter-modal"></div>
+    <div class="modal-card letter-card" role="dialog" aria-modal="true" aria-labelledby="letter-modal-title">
+      <button class="modal-close" type="button" data-close="letter-modal" aria-label="Close special letter">×</button>
+      <div class="letter-paper">
+        <div class="letter-layout">
+          <div>
+            <p class="eyebrow">For WebKaizen</p>
+            <h3 id="letter-modal-title">A small letter for the distance between us.</h3>
+            <div class="letter-copy-group">
+              <p class="letter-copy">Even when a map insists there is space between us, you still find your way into the smallest parts of my day. Into my first smile, into the pause before sleep, into the moments that feel lighter simply because I can imagine telling them to you.</p>
+              <p class="letter-copy">Thank you for being the kind of presence that feels steady from far away. For the comfort, the chaos, the laughter, the patience, and the way you make ordinary time feel more alive than it should.</p>
+              <p class="letter-copy">I do not know every detail of the future yet, but I know this: I want a future that still has your voice in it, your honesty in it, your softness in it, and room for us to keep choosing each other with intention.</p>
+              <p class="letter-copy">So on your birthday, I hope this year protects you, surprises you kindly, and gives back some of the warmth you give so naturally. You matter to me more than I say quickly, and I am very grateful you exist.</p>
+              <p class="signature">Happy birthday, always.</p>
+            </div>
+          </div>
+
+          <aside class="cat-card">
+            <svg class="cat-graphic" viewBox="0 0 220 200" role="img" aria-label="Cute cat illustration">
+              <defs>
+                <linearGradient id="cat-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff4f8"></stop>
+                  <stop offset="100%" stop-color="#ffd9e5"></stop>
+                </linearGradient>
+              </defs>
+              <rect x="12" y="16" width="196" height="168" rx="34" fill="url(#cat-bg)"></rect>
+              <circle cx="110" cy="110" r="52" fill="#fffafb"></circle>
+              <path d="M72 78 L88 42 L104 82 Z" fill="#fffafb"></path>
+              <path d="M116 82 L132 42 L148 78 Z" fill="#fffafb"></path>
+              <path d="M78 76 L89 52 L98 80 Z" fill="#ffb8cb"></path>
+              <path d="M122 80 L131 52 L142 76 Z" fill="#ffb8cb"></path>
+              <ellipse cx="92" cy="108" rx="6" ry="8" fill="#503041"></ellipse>
+              <ellipse cx="128" cy="108" rx="6" ry="8" fill="#503041"></ellipse>
+              <circle cx="89" cy="106" r="2" fill="#ffffff"></circle>
+              <circle cx="125" cy="106" r="2" fill="#ffffff"></circle>
+              <path d="M110 117 L116 126 L104 126 Z" fill="#ff8daf"></path>
+              <path d="M100 134 C106 140, 114 140, 120 134" stroke="#503041" stroke-width="4" fill="none" stroke-linecap="round"></path>
+              <circle cx="70" cy="98" r="9" fill="#ffd3df"></circle>
+              <circle cx="150" cy="98" r="9" fill="#ffd3df"></circle>
+              <path d="M160 56 C172 38,194 44,192 66 C190 82,174 92,160 102 C146 92,130 82,128 66 C126 44,148 38,160 56 Z" fill="#ff86a8"></path>
+            </svg>
+            <p>A tiny cat cameo, because even the most emotional letter deserves one soft, funny thing in the room with it.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  <div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
+  <p class="sr-only" id="announcement" aria-live="polite"></p>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
+
+
+
+
+
